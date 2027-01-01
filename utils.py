@@ -21,7 +21,7 @@ def get_open_port():
 def get_remote_file(remote_path, local_path=None):
     hostname, path = remote_path.split(':')
     local_hostname = socket.gethostname()
-    if hostname == local_hostname or hostname == local_hostname[:local_hostname.find('.')]:
+    if hostname == local_hostname or hostname == local_hostname.split('.')[0]:
         return path
     
     if local_path is None:
@@ -30,7 +30,8 @@ def get_remote_file(remote_path, local_path=None):
     if os.path.exists(local_path):
         return local_path
     local_dir = os.path.dirname(local_path)
-    os.makedirs(local_dir, exist_ok=True)
+    if local_dir:
+        os.makedirs(local_dir, exist_ok=True)
 
     print(f'Copying {hostname}:{path} to {local_path}')
     os.system(f'scp {remote_path} {local_path}')
